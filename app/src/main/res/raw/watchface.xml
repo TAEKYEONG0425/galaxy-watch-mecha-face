@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace
+    width="480"
+    height="480"
+    clipShape="CIRCLE">
+
+    <Metadata
+        key="CLOCK_TYPE"
+        value="DIGITAL" />
+    <Metadata
+        key="PREVIEW_TIME"
+        value="10:28:00" />
+
+    <Scene backgroundColor="#FF000000">
+        <!-- Cleaned Mecha Background -->
+        <PartImage
+            x="0"
+            y="0"
+            width="480"
+            height="480">
+            <Image resource="bg_watchface" />
+        </PartImage>
+
+        <!-- Left HUD: Battery % -->
+        <PartText
+            x="25"
+            y="236"
+            width="72"
+            height="24">
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="#FFFFFFFF">
+                    <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Right HUD: Step Count -->
+        <PartText
+            x="383"
+            y="236"
+            width="72"
+            height="24">
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="18" weight="BOLD" slant="NORMAL" color="#FFFFFFFF">
+                    <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Center HUD: Digital Time (HH:mm) -->
+        <DigitalClock
+            x="130"
+            y="294"
+            width="220"
+            height="36">
+            <TimeText
+                format="HH:mm"
+                hourFormat="SYNC_TO_DEVICE"
+                align="CENTER"
+                x="0"
+                y="0"
+                width="220"
+                height="36">
+                <Font family="SYNC_TO_DEVICE" size="34" weight="BOLD" slant="ITALIC" color="#FFFFFFFF" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Center HUD: Date (MM/dd (E)) -->
+        <PartText
+            x="140"
+            y="328"
+            width="200"
+            height="20">
+            <Text align="CENTER" ellipsis="FALSE">
+                <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" slant="NORMAL" color="#FFE0E6ED">
+                    <Template>%02d/%02d (%s)
+                        <Parameter expression="[MONTH]" />
+                        <Parameter expression="[DAY]" />
+                        <Parameter expression="[DAY_OF_WEEK_S]" />
+                    </Template>
+                </Font>
+            </Text>
+        </PartText>
+    </Scene>
+</WatchFace>
